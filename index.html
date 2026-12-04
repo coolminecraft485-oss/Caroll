@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CaRoll — Car Container Opener</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 60px;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background: radial-gradient(circle at top, #1b369c 0%, #0b1647 55%, #070d2b 100%);
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .top-bar {
+      max-width: 1080px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .stats {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4ade80;
+      background: rgba(6, 12, 40, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* Main Page Tabs: Containers | Inventory | Upgrader */
+    .nav-tabs {
+      max-width: 1080px;
+      margin: 0 auto 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 12px;
+    }
+
+    .nav-tab {
+      background: rgba(14, 27, 82, 0.72);
+      color: #dce6ff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .nav-tab:hover:not(:disabled) {
+      border-color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: #0b1647;
+      border-color: #ffffff;
+    }
+
+    .nav-tab:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .badge-count {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-tab.active .badge-count {
+      background: #0b1647;
+      color: #ffffff;
+    }
+
+    .page-panel {
+      display: none;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .page-panel.active {
+      display: block;
+    }
+
+    /* Search & Filter Controls */
+    .search-wrap {
+      margin: 0 auto 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 27, 82, 0.72);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #9bb0e8;
+    }
+
+    .search-input:focus {
+      border-color: #60a5fa;
+    }
+
+    .pill-row {
+      margin: 0 auto 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: rgba(14, 27, 82, 0.72);
+      color: #dce6ff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill-btn:hover:not(:disabled) {
+      border-color: #ffffff;
+    }
+
+    .pill-btn.active {
+      background: #ffffff;
+      color: #0b1647;
+      border-color: #ffffff;
+    }
+
+    .sort-select {
+      margin-left: auto;
+      background: rgba(14, 27, 82, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Cases Storefront Grid */
+    .cases-browser {
+      display: none;
+    }
+
+    .cases-browser.active {
+      display: block;
+    }
+
+    .cases-section {
+      margin: 0 auto 24px;
+    }
+
+    .cases-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #c7d6ff;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .case-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(35, 64, 168, 0.72) 0%, rgba(15, 29, 86, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 12px 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 155px;
+    }
+
+    .case-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 14, 44, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e5edff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .case-art {
+      width: 112px;
+      height: 76px;
+      object-fit: contain;
+      margin-top: 12px;
+    }
+
+    .case-fallback-box {
+      width: 104px;
+      height: 68px;
+      margin-top: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #111827;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .case-title {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      text-align: left;
+      width: 100%;
+    }
+
+    /* Opened Case View */
+    .opened-case-view {
+      display: none;
+      text-align: left;
+    }
+
+    .opened-case-view.active {
+      display: block;
+    }
+
+    .case-breadcrumb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #b7c8f8;
+    }
+
+    .back-btn {
+      background: rgba(14, 27, 82, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back-btn:hover:not(:disabled) {
+      border-color: #ffffff;
+    }
+
+    .back-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .case-hero-banner {
+      background: linear-gradient(135deg, rgba(24, 48, 134, 0.78) 0%, rgba(10, 20, 64, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .case-hero-info {
+      max-width: 580px;
+    }
+
+    .case-hero-title {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .case-meta-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .meta-pill {
+      background: rgba(7, 14, 44, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .meta-pill.price {
+      color: #4ade80;
+    }
+
+    .case-hero-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #cfe0ff;
+      line-height: 1.45;
+    }
+
+    .case-hero-art-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 190px;
+    }
+
+    .case-hero-img {
+      width: 190px;
+      height: 125px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+    }
+
+    .spin-btn {
+      background: #eab308;
+      color: #111827;
+      border: none;
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      background: #facc15;
+      transform: translateY(-1px);
+    }
+
+    .spin-btn:disabled {
+      background: #4b5563;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* The Roulette Window */
+    .spinner-box {
+      width: min(740px, 100%);
+      height: 160px;
+      margin: 0 auto 12px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(8, 16, 52, 0.88);
+    }
+
+    .marker {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #facc15;
+      z-index: 10;
+      transform: translateX(-50%);
+    }
+
+    .strip {
+      display: flex;
+      height: 100%;
+      transition: transform 4s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+
+    .card {
+      min-width: 150px;
+      height: 140px;
+      margin: 10px 5px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      padding: 6px;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 124px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #111827;
+    }
+
+    .card span {
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 135px;
+    }
+
+    /* Rarity Colors */
+    .Common { background: #374151; border-bottom: 5px solid #9ca3af; }
+    .Uncommon { background: #46855C; border-bottom: 5px solid #22c55e; }
+    .Rare { background: #1e3a8a; border-bottom: 5px solid #3b82f6; }
+    .Epic { background: #581c87; border-bottom: 5px solid #a855f7; }
+    .Legendary { background: #78350f; border-bottom: 5px solid #f59e0b; }
+    .Mythical { background: #4c0519; border-bottom: 5px solid #f43f5e; }
+
+    .pull-banner {
+      text-align: center;
+      margin: 10px 0 24px;
+      font-size: 14px;
+      color: #c7d6ff;
+      min-height: 20px;
+    }
+
+    /* Drop Pool ("What You Can Get") */
+    .pool-section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .pool-card {
+      background: rgba(12, 24, 74, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pool-card.rarity-Common { border-bottom: 4px solid #9ca3af; }
+    .pool-card.rarity-Uncommon { border-bottom: 4px solid #22c55e; }
+    .pool-card.rarity-Rare { border-bottom: 4px solid #3b82f6; }
+    .pool-card.rarity-Epic { border-bottom: 4px solid #a855f7; }
+    .pool-card.rarity-Legendary { border-bottom: 4px solid #f59e0b; }
+    .pool-card.rarity-Mythical { border-bottom: 4px solid #f43f5e; }
+
+    .pool-card img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #0d173d;
+    }
+
+    .pool-card strong {
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .pool-card small {
+      font-size: 11px;
+      color: #b7c8f8;
+    }
+
+    /* Inventory Summary Strip */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(16, 32, 98, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .summary-cell {
+      padding: 16px 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-cell:last-child {
+      border-right: none;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: #9bb0e8;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .summary-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .profit-pos { color: #4ade80; }
+    .profit-neg { color: #f87171; }
+
+    @media (max-width: 720px) {
+      .summary-bar { grid-template-columns: repeat(2, 1fr); }
+      .summary-cell { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    }
+
+    /* Inventory Cards Grid */
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .inv-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(33, 62, 166, 0.72) 0%, rgba(13, 26, 78, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      gap: 8px;
+    }
+
+    .inv-card.rarity-Common { border-bottom: 4px solid #9ca3af; }
+    .inv-card.rarity-Uncommon { border-bottom: 4px solid #22c55e; }
+    .inv-card.rarity-Rare { border-bottom: 4px solid #3b82f6; }
+    .inv-card.rarity-Epic { border-bottom: 4px solid #a855f7; }
+    .inv-card.rarity-Legendary { border-bottom: 4px solid #f59e0b; }
+    .inv-card.rarity-Mythical { border-bottom: 4px solid #f43f5e; }
+
+    .inv-price-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 14, 44, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e5edff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .inv-img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0d173d;
+      margin-top: 14px;
+    }
+
+    .inv-meta {
+      font-size: 11px;
+      color: #b7c8f8;
+    }
+
+    .inv-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .inv-float {
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .inv-sell-btn {
+      width: 100%;
+      background: rgba(14, 78, 122, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #ffffff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .inv-sell-btn:hover {
+      background: #0284c7;
+    }
+
+    /* ==================== UPGRADER (3-COLUMN STYLE) ==================== */
+    .upg-stage {
+      background: radial-gradient(circle at center, rgba(25, 42, 92, 0.55) 0%, rgba(7, 13, 38, 0.92) 80%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 24px 20px 28px;
+      margin-bottom: 20px;
+    }
+
+    .upg-top-row {
+      display: grid;
+      grid-template-columns: 1fr 270px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .upg-top-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .upg-col-stack {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upg-slot-box {
+      width: 100%;
+      min-height: 270px;
+      background: rgba(14, 18, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .upg-slot-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f3f4f6;
+      margin-bottom: 4px;
+    }
+
+    .upg-slot-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .upg-placeholder-chevrons {
+      margin: 18px 0;
+      color: #eab308;
+      font-size: 28px;
+      line-height: 0.85;
+      letter-spacing: 2px;
+      opacity: 0.85;
+    }
+
+    .upg-selected-preview {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .upg-selected-preview img {
+      width: 156px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .upg-selected-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .upg-selected-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .upg-clear-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d1d5db;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .upg-clear-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ffffff;
+    }
+
+    /* Slider Boxes (Boost & Target Float) */
+    .upg-slider-box {
+      width: 100%;
+      background: rgba(14, 18, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-align: left;
+    }
+
+    .upg-slider-top {
+      font-size: 12px;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .upg-slider-val {
+      color: #facc15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .upg-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+      cursor: pointer;
+      display: block;
+    }
+
+    .upg-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 2px solid #111827;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+      cursor: pointer;
+    }
+
+    .upg-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 2px solid #111827;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+      cursor: pointer;
+    }
+
+    .upg-slider-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Center Circular Dial */
+    .upg-dial-wrap {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+    }
+
+    .upg-dial-svg {
+      width: 248px;
+      height: 248px;
+      transform: rotate(-90deg);
+    }
+
+    .upg-pointer-rotator {
+      position: absolute;
+      inset: 0;
+      transform: rotate(0deg);
+      transition: transform 2.6s cubic-bezier(0.14, 0.88, 0.22, 1);
+      pointer-events: none;
+    }
+
+    .upg-pointer-arrow {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 15px solid #facc15;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7));
+    }
+
+    .upg-dial-center {
+      position: absolute;
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      background: #14171f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .upg-center-chevrons {
+      color: #eab308;
+      font-size: 22px;
+      line-height: 0.85;
+    }
+
+    .upg-chance-pct {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .upg-chance-sub {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .upg-improve-btn {
+      background: #eab308;
+      color: #111827;
+      border: none;
+      padding: 14px 44px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .upg-improve-btn:hover:not(:disabled) {
+      background: #facc15;
+      transform: translateY(-1px);
+    }
+
+    .upg-improve-btn:disabled {
+      background: #4b5563;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .upg-pickers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .upg-pickers-grid { grid-template-columns: 1fr; }
+    }
+
+    .upgrade-panel {
+      background: rgba(14, 27, 82, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .upgrade-panel h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #dce6ff;
+    }
+
+    .pick-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pick-item {
+      background: rgba(8, 16, 52, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .pick-item:hover {
+      border-color: #93c5fd;
+    }
+
+    .pick-item.picked {
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+    }
+
+    .pick-item img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #111827;
+      margin-bottom: 6px;
+    }
+
+    .pick-item strong {
+      display: block;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pick-item small {
+      display: block;
+      font-size: 11px;
+      color: #9bb0e8;
+      margin-top: 2px;
+    }
+
+    .empty-msg {
+      color: #9bb0e8;
+      padding: 24px 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="brand">CAROLL CONTAINERS</div>
+    <div class="stats">Cash: $<span id="money">500</span></div>
+  </div>
+
+  <!-- Main Navigation Tabs -->
+  <div class="nav-tabs">
+    <button id="tabContainers" class="nav-tab active" onclick="switchPage('containers')">
+      Containers
+    </button>
+    <button id="tabInventory" class="nav-tab" onclick="switchPage('inventory')">
+      Inventory <span id="invBadge" class="badge-count">0</span>
+    </button>
+    <button id="tabUpgrader" class="nav-tab" onclick="switchPage('upgrader')">
+      Upgrader
+    </button>
+  </div>
+
+  <!-- ==================== 1. CONTAINERS PAGE ==================== -->
+  <div id="pageContainers" class="page-panel active">
+
+    <div id="casesBrowser" class="cases-browser active">
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search containers and cars"
+          oninput="renderCasesGrid()"
+        >
+      </div>
+
+      <div class="pill-row" id="categoryPills"></div>
+
+      <div class="cases-section">
+        <div class="cases-header">
+          <span>Click a container to view drops & open</span>
+          <span id="caseCountLabel">4 containers</span>
+        </div>
+        <div class="cases-grid" id="casesGrid"></div>
+      </div>
+    </div>
+
+    <div id="openedCaseView" class="opened-case-view">
+      <div class="case-breadcrumb-bar">
+        <span>Containers / <strong id="breadcrumbCaseName">EU Container Port #1</strong></span>
+        <button id="backToCasesBtn" class="back-btn" onclick="closeOpenedCase()">
+          ← Back to Containers
+        </button>
+      </div>
+
+      <div class="case-hero-banner">
+        <div class="case-hero-info">
+          <h2 id="heroCaseTitle" class="case-hero-title">EU CONTAINER PORT #1</h2>
+          <div class="case-meta-pills">
+            <span id="heroCasePrice" class="meta-pill price">$200.00</span>
+            <span id="heroCaseCount" class="meta-pill">17 cars</span>
+            <span id="heroCaseCategory" class="meta-pill">Europe</span>
+          </div>
+          <p id="heroCaseDesc" class="case-hero-desc">
+            Spin to roll a random car with a hidden wear condition and float value until inspected in your Inventory.
+          </p>
+          <button id="spinBtn" class="spin-btn" onclick="spin()">OPEN CONTAINER ($200)</button>
+        </div>
+
+        <div id="heroCaseArtWrap" class="case-hero-art-wrap"></div>
+      </div>
+
+      <div class="spinner-box">
+        <div class="marker"></div>
+        <div class="strip" id="strip"></div>
+      </div>
+
+      <div id="pullBanner" class="pull-banner"></div>
+
+      <h3 id="contentsTitle" class="pool-section-title">What You Can Get</h3>
+      <div id="contentsGrid" class="pool-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. INVENTORY PAGE ==================== -->
+  <div id="pageInventory" class="page-panel">
+    <div class="summary-bar">
+      <div class="summary-cell">
+        <div class="summary-label">ITEMS</div>
+        <div id="statItems" class="summary-val">0</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">SPENT</div>
+        <div id="statSpent" class="summary-val">$0</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">VALUE</div>
+        <div id="statValue" class="summary-val">$0</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">PROFIT</div>
+        <div id="statProfit" class="summary-val">$0</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="invSearchInput"
+        class="search-input"
+        placeholder="Search your garage by car, wear, or rarity..."
+        oninput="renderInventory()"
+      >
+    </div>
+
+    <div class="pill-row">
+      <button class="pill-btn active" onclick="setRarityFilter('All', this)">All</button>
+      <button class="pill-btn" onclick="setRarityFilter('Common', this)">Common</button>
+      <button class="pill-btn" onclick="setRarityFilter('Uncommon', this)">Uncommon</button>
+      <button class="pill-btn" onclick="setRarityFilter('Rare', this)">Rare</button>
+      <button class="pill-btn" onclick="setRarityFilter('Epic', this)">Epic</button>
+      <button class="pill-btn" onclick="setRarityFilter('Legendary', this)">Legendary</button>
+      <button class="pill-btn" onclick="setRarityFilter('Mythical', this)">Mythical</button>
+
+      <select id="invSortSelect" class="sort-select" onchange="renderInventory()">
+        <option value="newest">Newest</option>
+        <option value="valueDesc">Highest Value</option>
+        <option value="valueAsc">Lowest Value</option>
+        <option value="floatAsc">Lowest Float (Cleanest)</option>
+      </select>
+    </div>
+
+    <div id="inventoryGrid" class="inventory-grid"></div>
+  </div>
+
+  <!-- ==================== 3. UPGRADER PAGE ==================== -->
+  <div id="pageUpgrader" class="page-panel">
+    <div class="upg-stage">
+      <div class="upg-top-row">
+        <!-- Left Column: Selected Car + Working Balance Boost Slider -->
+        <div class="upg-col-stack">
+          <div class="upg-slot-box" id="upgInputSlot"></div>
+
+          <div class="upg-slider-box">
+            <div class="upg-slider-top">
+              <span>Balance Boost</span>
+              <span id="boostValLabel" class="upg-slider-val">$0</span>
+            </div>
+            <input
+              id="boostSlider"
+              class="upg-range"
+              type="range"
+              min="0"
+              max="500"
+              step="1"
+              value="0"
+              oninput="handleBoostSliderInput(this.value)"
+            >
+            <div class="upg-slider-hint">
+              <span>$0</span>
+              <span id="boostMaxLabel">Max: $500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Circular Progress Dial -->
+        <div class="upg-dial-wrap">
+          <svg class="upg-dial-svg" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="winArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#f97316" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="110"
+              cy="110"
+              r="88"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="14"
+            />
+            <circle
+              id="upgWinArc"
+              cx="110"
+              cy="110"
+              r="88"
+              fill="none"
+              stroke="url(#winArcGrad)"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-dasharray="0 552.92"
+            />
+          </svg>
+
+          <div id="upgPointerRotator" class="upg-pointer-rotator">
+            <div class="upg-pointer-arrow"></div>
+          </div>
+
+          <div class="upg-dial-center">
+            <div class="upg-center-chevrons">∧<br>∧</div>
+            <div id="upgDialPct" class="upg-chance-pct">0%</div>
+            <div id="upgDialSub" class="upg-chance-sub">Win Zone</div>
+          </div>
+        </div>
+
+        <!-- Right Column: Target Car + Target Float Slider -->
+        <div class="upg-col-stack">
+          <div class="upg-slot-box" id="upgTargetSlot"></div>
+
+          <div class="upg-slider-box">
+            <div class="upg-slider-top">
+              <span>Target Float</span>
+              <span id="targetFloatLabel" class="upg-slider-val">0.1500</span>
+            </div>
+            <input
+              id="targetFloatSlider"
+              class="upg-range"
+              type="range"
+              min="0"
+              max="1"
+              step="0.0001"
+              value="0.1500"
+              oninput="handleTargetFloatSliderInput(this.value)"
+            >
+            <div class="upg-slider-hint">
+              <span>0.00 (New)</span>
+              <span id="targetWearNameLabel">Minor Scratch</span>
+              <span>1.00 (Junk)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="upgradeBtn" class="upg-improve-btn" onclick="attemptUpgrade()" disabled>
+        ∧ Improve
+      </button>
+      <div id="upgradeStatus" class="pull-banner"></div>
+    </div>
+
+    <div class="upg-pickers-grid">
+      <div class="upgrade-panel">
+        <h3>Garage Cars</h3>
+        <div id="upgradeInputList" class="pick-list"></div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>Target Cars</h3>
+        <div id="upgradeTargetList" class="pick-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const categories = ["All", "Europe", "Exotic & Hyper", "Japan", "USA"];
+
+    const containers = [
+      {
+        name: "EU Container Port #1",
+        category: "Europe",
+        price: 200,
+        img: "images/crates/container.png",
+        cars: [
+          { name: "1999 Renault Twingo", rarity: "Common", weight: 48, value: 60, img: "images/cars/1999 Renault Twingo.png" },
+          { name: "1996 Audi A3", rarity: "Common", weight: 49, value: 50, img: "images/cars/1996 Audi A3.png" },
+          { name: "2005 Volkswagen Passat", rarity: "Common", weight: 50, value: 50, img: "images/cars/2005 Volkswagen Passat.png" },
+          { name: "2003 BMW E60 Sedan", rarity: "Common", weight: 45, value: 75, img: "images/cars/2003 BMW E60 Sedan.png" },
+          { name: "1999 Opel Zafira", rarity: "Common", weight: 50, value: 50, img: "images/cars/1999 Opel Zafira.png" },
+          { name: "2000 Volvo S60", rarity: "Common", weight: 49, value: 65, img: "images/cars/2000 Volvo S60.png" },
+          { name: "1996 Škoda Octavia", rarity: "Common", weight: 48, value: 60, img: "images/cars/1996 Škoda Octavia.png" },
+          { name: "2006 Ford Galaxy", rarity: "Common", weight: 46, value: 57, img: "images/cars/2006 Ford Galaxy.png" },
+          { name: "1974 Volkswagen Golf", rarity: "Uncommon", weight: 38, value: 95, img: "images/cars/1974 Volkswagen Golf.png" },
+          { name: "1998 BMW E46 Sedan", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "2012 Fiat Panda", rarity: "Uncommon", weight: 37, value: 104, img: "images/cars/2012 Fiat Panda.png" },
+          { name: "2008 Peugeot 3008", rarity: "Uncommon", weight: 40, value: 100, img: "images/cars/2008 Peugeot 3008.png" },
+          { name: "2001 Mini Cooper", rarity: "Uncommon", weight: 37, value: 101, img: "images/cars/2001 Mini Cooper.png" },
+          { name: "2004 BMW 1 Series Coupe", rarity: "Uncommon", weight: 36, value: 108, img: "images/cars/2004 BMW 1 Series Coupe.png" },
+          { name: "2015 Volkswagen Passat", rarity: "Uncommon", weight: 34, value: 125, img: "images/cars/2015 Volkswagen Passat.png" },
+          { name: "2013 Mercedes-Benz E250", rarity: "Rare", weight: 19, value: 185, img: "images/cars/2013 Mercedes-Benz E250.png" },
+          { name: "2020 Škoda Octavia", rarity: "Rare", weight: 21, value: 178, img: "images/cars/2020 Škoda Octavia.png" }
+        ]
+      },
+      {
+        name: "EU Container Port #2",
+        category: "Europe",
+        price: 145,
+        img: "images/crates/container.png",
+        cars: [
+          { name: "1998 Honda Civic DX", rarity: "Common", weight: 50, value: 60, img: "images/cars/1993 Honda Civic DX.png" },
+          { name: "1996 Audi A3", rarity: "Common", weight: 50, value: 50, img: "images/cars/1996 Audi A3.png" },
+          { name: "2003 BMW E60 Sedan", rarity: "Common", weight: 45, value: 55, img: "images/cars/2003 BMW E60 Sedan.png" },
+          { name: "1999 Opel Zafira", rarity: "Common", weight: 50, value: 49, img: "images/cars/1999 Opel Zafira.png" },
+          { name: "1974 Volkswagen Golf", rarity: "Uncommon", weight: 40, value: 95, img: "images/cars/1974 Volkswagen Golf.png" },
+          { name: "1998 BMW E46 Sedan", rarity: "Uncommon", weight: 35, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "2004 Golf GTI", rarity: "Rare", weight: 15, value: 180, img: "images/cars/golf.jpg" },
+          { name: "2015 WRX STI", rarity: "Epic", weight: 6, value: 420, img: "images/cars/wrx.jpg" },
+          { name: "2002 Skyline GT-R", rarity: "Legendary", weight: 1, value: 1100, img: "images/cars/gtr.jpg" }
+        ]
+      },
+      {
+        name: "Import Container",
+        category: "Japan",
+        price: 350,
+        img: "images/crates/import-container.png",
+        cars: [
+          { name: "2004 Golf GTI", rarity: "Common", weight: 45, value: 190, img: "images/cars/golf.jpg" },
+          { name: "2015 WRX STI", rarity: "Uncommon", weight: 30, value: 320, img: "images/cars/wrx.jpg" },
+          { name: "2002 Skyline GT-R", rarity: "Rare", weight: 16, value: 650, img: "images/cars/gtr.jpg" },
+          { name: "BMW M5 E60", rarity: "Epic", weight: 7, value: 1400, img: "images/cars/m5e60.jpg" },
+          { name: "Porsche 911 GT2 RS", rarity: "Legendary", weight: 2, value: 3500, img: "images/cars/gt2rs.jpg" }
+        ]
+      },
+      {
+        name: "Hypercar Vault",
+        category: "Exotic & Hyper",
+        price: 1000,
+        img: "images/crates/hypercar-vault.png",
+        cars: [
+          { name: "BMW M5 E60", rarity: "Uncommon", weight: 45, value: 700, img: "images/cars/m5e60.jpg" },
+          { name: "Nissan GT-R R35", rarity: "Rare", weight: 30, value: 1200, img: "images/cars/r35.jpg" },
+          { name: "Porsche 911 GT2 RS", rarity: "Epic", weight: 18, value: 2500, img: "images/cars/gt2rs.jpg" },
+          { name: "Corvette ZR1X", rarity: "Legendary", weight: 6, value: 5500, img: "images/cars/zr1x.jpg" },
+          { name: "Koenigsegg CC850", rarity: "Mythical", weight: 1, value: 15000, img: "images/cars/cc850.jpg" }
+        ]
+      }
+    ];
+
+    const wearConditions = [
+      { name: "Junk", weight: 15, mult: 0.5, minFloat: 0.80, maxFloat: 1.00 },
+      { name: "Afterfire", weight: 20, mult: 0.6, minFloat: 0.55, maxFloat: 0.80 },
+      { name: "Accident", weight: 25, mult: 0.7, minFloat: 0.35, maxFloat: 0.55 },
+      { name: "Minor Scratch", weight: 22, mult: 0.8, minFloat: 0.15, maxFloat: 0.35 },
+      { name: "Test-Drive", weight: 13, mult: 0.9, minFloat: 0.07, maxFloat: 0.15 },
+      { name: "Dealership New", weight: 5, mult: 1.0, minFloat: 0.00, maxFloat: 0.07 }
+    ];
+
+    let activePage = "containers";
+    let isCaseOpened = false;
+    let selectedCategory = "All";
+    let selectedRarityFilter = "All";
+    let selectedContainerIndex = 0;
+
+    let money = 500;
+    let totalSpent = 0;
+    let totalSold = 0;
+    let garage = [];
+    let isSpinning = false;
+    let isUpgrading = false;
+
+    let selectedInputGarageIndex = null;
+    let selectedTargetCar = null;
+    let boostAmount = 0;
+    let desiredFloat = 0.15;
+    let pointerAngle = 0;
+
+    function getWearFromFloat(floatVal) {
+      if (floatVal < 0.07) return wearConditions[5];
+      if (floatVal < 0.15) return wearConditions[4];
+      if (floatVal < 0.35) return wearConditions[3];
+      if (floatVal < 0.55) return wearConditions[2];
+      if (floatVal < 0.80) return wearConditions[1];
+      return wearConditions[0];
+    }
+
+    function getTargetEffectiveValue(baseCar, targetFloat) {
+      const wearTier = getWearFromFloat(targetFloat);
+      // Smoothly scales inside the wear tier as well so every 0.01 float movement shifts value & odds
+      const floatCurveMult = wearTier.mult * (1.06 - targetFloat * 0.12);
+      return Math.max(1, Math.round(baseCar.value * floatCurveMult));
+    }
+
+    function getAllUniqueCars() {
+      const map = new Map();
+      containers.forEach(c => {
+        c.cars.forEach(car => {
+          if (!map.has(car.name)) {
+            map.set(car.name, car);
+          }
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => a.value - b.value);
+    }
+
+    const allTargetCars = getAllUniqueCars();
+
+    function switchPage(pageName) {
+      if (isSpinning || isUpgrading) return;
+      activePage = pageName;
+
+      document.getElementById("pageContainers").classList.toggle("active", pageName === "containers");
+      document.getElementById("pageInventory").classList.toggle("active", pageName === "inventory");
+      document.getElementById("pageUpgrader").classList.toggle("active", pageName === "upgrader");
+
+      document.getElementById("tabContainers").classList.toggle("active", pageName === "containers");
+      document.getElementById("tabInventory").classList.toggle("active", pageName === "inventory");
+      document.getElementById("tabUpgrader").classList.toggle("active", pageName === "upgrader");
+
+      if (pageName === "inventory") {
+        renderInventory();
+      } else if (pageName === "upgrader") {
+        updateUpgraderUI();
+      }
+    }
+
+    function selectCategory(cat) {
+      if (isSpinning) return;
+      selectedCategory = cat;
+      renderCategoryPills();
+      renderCasesGrid();
+    }
+
+    function setRarityFilter(rarity, clickedBtn) {
+      selectedRarityFilter = rarity;
+      document.querySelectorAll("#pageInventory .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn === clickedBtn);
+      });
+      renderInventory();
+    }
+
+    function openContainerView(index) {
+      if (isSpinning) return;
+      selectedContainerIndex = index;
+      isCaseOpened = true;
+
+      const strip = document.getElementById("strip");
+      strip.style.transition = "none";
+      strip.style.transform = "translateX(0px)";
+      strip.innerHTML = "";
+      document.getElementById("pullBanner").innerText = "";
+
+      updateUI();
+    }
+
+    function closeOpenedCase() {
+      if (isSpinning) return;
+      isCaseOpened = false;
+
+      const strip = document.getElementById("strip");
+      strip.style.transition = "none";
+      strip.style.transform = "translateX(0px)";
+      strip.innerHTML = "";
+      document.getElementById("pullBanner").innerText = "";
+
+      updateUI();
+    }
+
+    function getRandomWeighted(list) {
+      const totalWeight = list.reduce((sum, item) => sum + item.weight, 0);
+      let random = Math.random() * totalWeight;
+      for (let item of list) {
+        if (random < item.weight) return item;
+        random -= item.weight;
+      }
+    }
+
+    function rollSpecificCarWithWear(baseCar, forcedFloat = null) {
+      const wear = forcedFloat !== null ? getWearFromFloat(forcedFloat) : getRandomWeighted(wearConditions);
+      const floatVal = forcedFloat !== null
+        ? Number(forcedFloat.toFixed(4))
+        : Number((Math.random() * (wear.maxFloat - wear.minFloat) + wear.minFloat).toFixed(4));
+      const finalValue = forcedFloat !== null
+        ? getTargetEffectiveValue(baseCar, floatVal)
+        : Math.round(baseCar.value * wear.mult);
+
+      return {
+        ...baseCar,
+        wearName: wear.name,
+        float: floatVal,
+        finalValue: finalValue
+      };
+    }
+
+    function rollCarWithWear() {
+      const currentPool = containers[selectedContainerIndex].cars;
+      const baseCar = getRandomWeighted(currentPool);
+      return rollSpecificCarWithWear(baseCar);
+    }
+
+    function spin() {
+      const currentContainer = containers[selectedContainerIndex];
+      if (isSpinning || money < currentContainer.price) return;
+
+      isSpinning = true;
+      money -= currentContainer.price;
+      totalSpent += currentContainer.price;
+      document.getElementById("pullBanner").innerText = "Rolling container...";
+      updateUI();
+
+      const strip = document.getElementById("strip");
+      strip.style.transition = "none";
+      strip.style.transform = "translateX(0px)";
+      strip.innerHTML = "";
+
+      const winningDrop = rollCarWithWear();
+      const winningIndex = 35;
+
+      for (let i = 0; i < 45; i++) {
+        const drop = (i === winningIndex) ? winningDrop : rollCarWithWear();
+        const card = document.createElement("div");
+        card.className = `card ${drop.rarity}`;
+        card.innerHTML = `
+          <img src="${drop.img}" alt="${drop.name}" onerror="this.style.display='none'">
+          <span>${drop.name}</span>
+          <small>${drop.rarity}</small>
+        `;
+        strip.appendChild(card);
+      }
+
+      setTimeout(() => {
+        strip.style.transition = "transform 4s cubic-bezier(0.1, 0.9, 0.2, 1)";
+        const offset = (winningIndex * 160) - 295 + (Math.random() * 60 - 30);
+        strip.style.transform = `translateX(-${offset}px)`;
+      }, 50);
+
+      setTimeout(() => {
+        garage.push(winningDrop);
+        isSpinning = false;
+        document.getElementById("pullBanner").innerText =
+          `Pulled ${winningDrop.name} (${winningDrop.rarity}) — open Inventory to inspect wear, float & value.`;
+        updateUI();
+      }, 4100);
+    }
+
+    function sellCar(index) {
+      const soldValue = garage[index].finalValue;
+      money += soldValue;
+      totalSold += soldValue;
+      garage.splice(index, 1);
+
+      if (selectedInputGarageIndex === index) {
+        selectedInputGarageIndex = null;
+      } else if (selectedInputGarageIndex !== null && index < selectedInputGarageIndex) {
+        selectedInputGarageIndex -= 1;
+      }
+
+      updateUI();
+    }
+
+    function computeUpgradeChance(inputVal, addBoost, targetBaseCar, targetFloat) {
+      const effectivePower = inputVal + addBoost;
+      const targetEffectiveVal = getTargetEffectiveValue(targetBaseCar, targetFloat);
+      if (targetEffectiveVal <= 0) return 5;
+      const rawPct = (effectivePower / targetEffectiveVal) * 75;
+      return Math.max(5, Math.min(85, Number(rawPct.toFixed(1))));
+    }
+
+    function handleBoostSliderInput(val) {
+      if (isUpgrading) return;
+      const maxBoost = Math.min(money, 2500);
+      boostAmount = Math.max(0, Math.min(maxBoost, Math.round(Number(val))));
+      syncUpgraderDialAndSliders();
+    }
+
+    function handleTargetFloatSliderInput(val) {
+      if (isUpgrading) return;
+      desiredFloat = Math.max(0, Math.min(1, Number(Number(val).toFixed(4))));
+      syncUpgraderDialAndSliders();
+    }
+
+    function syncUpgraderDialAndSliders() {
+      const maxBoost = Math.min(money, 2500);
+      if (boostAmount > maxBoost) {
+        boostAmount = maxBoost;
+      }
+
+      const boostSlider = document.getElementById("boostSlider");
+      boostSlider.max = String(maxBoost);
+      boostSlider.value = String(boostAmount);
+      boostSlider.disabled = isUpgrading || maxBoost === 0;
+
+      document.getElementById("boostValLabel").innerText = `$${boostAmount.toLocaleString()}`;
+      document.getElementById("boostMaxLabel").innerText = `Max: $${maxBoost.toLocaleString()}`;
+
+      const floatSlider = document.getElementById("targetFloatSlider");
+      floatSlider.value = desiredFloat.toFixed(4);
+      floatSlider.disabled = isUpgrading;
+
+      const wearTier = getWearFromFloat(desiredFloat);
+      document.getElementById("targetFloatLabel").innerText = desiredFloat.toFixed(4);
+      document.getElementById("targetWearNameLabel").innerText = `${wearTier.name} (${wearTier.mult}x)`;
+
+      // Live-update target card preview values without rebuilding the slider DOM
+      if (selectedTargetCar) {
+        const previewValEl = document.getElementById("upgTargetEstVal");
+        const previewFloatEl = document.getElementById("upgTargetFloatSub");
+        if (previewValEl) {
+          const estVal = getTargetEffectiveValue(selectedTargetCar, desiredFloat);
+          previewValEl.innerText = `Est. $${estVal.toLocaleString()} (Base $${selectedTargetCar.value.toLocaleString()})`;
+        }
+        if (previewFloatEl) {
+          previewFloatEl.innerText = `Target Float: ${desiredFloat.toFixed(4)} · ${wearTier.name}`;
+        }
+      }
+
+      const inputCar = selectedInputGarageIndex !== null ? garage[selectedInputGarageIndex] : null;
+      const hasReadyPair = Boolean(inputCar && selectedTargetCar);
+      const chance = hasReadyPair
+        ? computeUpgradeChance(inputCar.finalValue, boostAmount, selectedTargetCar, desiredFloat)
+        : 0;
+
+      const circumference = 2 * Math.PI * 88;
+      const arcLen = hasReadyPair ? (chance / 100) * circumference : 0;
+      document.getElementById("upgWinArc").setAttribute("stroke-dasharray", `${arcLen} ${circumference}`);
+      document.getElementById("upgDialPct").innerText = hasReadyPair ? `${chance}%` : "0%";
+      document.getElementById("upgDialSub").innerText = hasReadyPair ? "Win Zone" : "Pick Cars";
+
+      document.getElementById("upgradeBtn").disabled =
+        isUpgrading || !hasReadyPair || money < boostAmount;
+    }
+
+    function clearUpgradeInput() {
+      if (isUpgrading) return;
+      selectedInputGarageIndex = null;
+      updateUpgraderUI();
+    }
+
+    function clearUpgradeTarget() {
+      if (isUpgrading) return;
+      selectedTargetCar = null;
+      updateUpgraderUI();
+    }
+
+    function updateUpgraderUI() {
+      if (selectedInputGarageIndex !== null && !garage[selectedInputGarageIndex]) {
+        selectedInputGarageIndex = null;
+      }
+
+      const inputCar = selectedInputGarageIndex !== null ? garage[selectedInputGarageIndex] : null;
+      const leftSlot = document.getElementById("upgInputSlot");
+
+      if (!inputCar) {
+        leftSlot.innerHTML = `
+          <div>
+            <div class="upg-slot-title">Select items or items and balance to use</div>
+            <div class="upg-slot-sub">Pick a car below or slide Balance Boost</div>
+          </div>
+          <div class="upg-placeholder-chevrons">∧<br>∧<br>∧</div>
+          <div class="upg-slot-sub">No garage car selected</div>
+        `;
+      } else {
+        leftSlot.innerHTML = `
+          <button class="upg-clear-btn" onclick="clearUpgradeInput()" title="Remove car">×</button>
+          <div>
+            <div class="upg-slot-title">${inputCar.wearName}</div>
+            <div class="upg-slot-sub">${inputCar.rarity} · Float ${inputCar.float.toFixed(4)}</div>
+          </div>
+          <div class="upg-selected-preview">
+            <img src="${inputCar.img}" alt="${inputCar.name}" onerror="this.style.display='none'">
+            <div class="upg-selected-name">${inputCar.name}</div>
+            <div class="upg-selected-val">$${inputCar.finalValue.toLocaleString()}</div>
+          </div>
+          <div class="upg-slot-sub">Ready as input</div>
+        `;
+      }
+
+      const rightSlot = document.getElementById("upgTargetSlot");
+      if (!selectedTargetCar) {
+        rightSlot.innerHTML = `
+          <div>
+            <div class="upg-slot-title">Target Item</div>
+            <div class="upg-slot-sub">Choose a car on the right list</div>
+          </div>
+          <div class="upg-placeholder-chevrons">★<br>CAR</div>
+          <div class="upg-slot-sub">Set Target Float below</div>
+        `;
+      } else {
+        const wearTier = getWearFromFloat(desiredFloat);
+        const previewVal = getTargetEffectiveValue(selectedTargetCar, desiredFloat);
+        rightSlot.innerHTML = `
+          <button class="upg-clear-btn" onclick="clearUpgradeTarget()" title="Clear target">×</button>
+          <div>
+            <div class="upg-slot-sub">★ ${selectedTargetCar.rarity}</div>
+            <div class="upg-slot-title">${selectedTargetCar.name}</div>
+          </div>
+          <div class="upg-selected-preview">
+            <img src="${selectedTargetCar.img}" alt="${selectedTargetCar.name}" onerror="this.style.display='none'">
+            <div id="upgTargetEstVal" class="upg-selected-val">Est. $${previewVal.toLocaleString()} (Base $${selectedTargetCar.value.toLocaleString()})</div>
+          </div>
+          <div id="upgTargetFloatSub" class="upg-slot-sub">Target Float: ${desiredFloat.toFixed(4)} · ${wearTier.name}</div>
+        `;
+      }
+
+      const inputListEl = document.getElementById("upgradeInputList");
+      if (garage.length === 0) {
+        inputListEl.innerHTML = `<div class="empty-msg">No cars in garage yet. Open a container first!</div>`;
+      } else {
+        inputListEl.innerHTML = "";
+        garage.forEach((car, idx) => {
+          const div = document.createElement("div");
+          div.className = `pick-item ${idx === selectedInputGarageIndex ? "picked" : ""}`;
+          div.onclick = () => {
+            if (isUpgrading) return;
+            selectedInputGarageIndex = idx;
+            updateUpgraderUI();
+          };
+          div.innerHTML = `
+            <img src="${car.img}" alt="${car.name}" onerror="this.style.display='none'">
+            <strong>${car.name}</strong>
+            <small>$${car.finalValue} · ${car.wearName}</small>
+          `;
+          inputListEl.appendChild(div);
+        });
+      }
+
+      const targetListEl = document.getElementById("upgradeTargetList");
+      targetListEl.innerHTML = "";
+      allTargetCars.forEach(target => {
+        const isPicked = selectedTargetCar && selectedTargetCar.name === target.name;
+        const div = document.createElement("div");
+        div.className = `pick-item ${isPicked ? "picked" : ""}`;
+        div.onclick = () => {
+          if (isUpgrading) return;
+          selectedTargetCar = target;
+          updateUpgraderUI();
+        };
+        div.innerHTML = `
+          <img src="${target.img}" alt="${target.name}" onerror="this.style.display='none'">
+          <strong>${target.name}</strong>
+          <small>Base $${target.value} · ${target.rarity}</small>
+        `;
+        targetListEl.appendChild(div);
+      });
+
+      syncUpgraderDialAndSliders();
+    }
+
+    function attemptUpgrade() {
+      if (isUpgrading || isSpinning || selectedInputGarageIndex === null || !selectedTargetCar) return;
+      if (money < boostAmount) return;
+
+      const inputIndex = selectedInputGarageIndex;
+      const inputCar = garage[inputIndex];
+      const targetCar = selectedTargetCar;
+      const usedBoost = boostAmount;
+      const rolledFloat = desiredFloat;
+      const chance = computeUpgradeChance(inputCar.finalValue, usedBoost, targetCar, rolledFloat);
+
+      isUpgrading = true;
+      money -= usedBoost;
+      totalSpent += usedBoost;
+      garage.splice(inputIndex, 1);
+      selectedInputGarageIndex = null;
+      boostAmount = 0;
+
+      document.getElementById("money").innerText = money.toLocaleString();
+      document.getElementById("invBadge").innerText = garage.length;
+      document.getElementById("upgradeBtn").disabled = true;
+      document.getElementById("upgradeStatus").innerText = "Spinning upgrader dial...";
+
+      const roll = Math.random() * 100;
+      const won = roll < chance;
+
+      const targetPct = won
+        ? Math.max(0.5, Math.random() * Math.max(1, chance - 0.5))
+        : Math.min(99, chance + 3 + Math.random() * Math.max(1, 96 - chance));
+
+      const targetAngleInTurn = (targetPct / 100) * 360;
+      const currentMod = ((pointerAngle % 360) + 360) % 360;
+      let delta = targetAngleInTurn - currentMod;
+      if (delta < 0) delta += 360;
+      pointerAngle += 360 * 4 + delta;
+
+      const pointerEl = document.getElementById("upgPointerRotator");
+      pointerEl.style.transition = "transform 2.6s cubic-bezier(0.14, 0.88, 0.22, 1)";
+      pointerEl.style.transform = `rotate(${pointerAngle}deg)`;
+
+      setTimeout(() => {
+        const statusEl = document.getElementById("upgradeStatus");
+        if (won) {
+          const wonCar = rollSpecificCarWithWear(targetCar, rolledFloat);
+          garage.push(wonCar);
+          statusEl.innerText = `Success! Upgraded into ${wonCar.name} — inspect in Inventory.`;
+        } else {
+          statusEl.innerText = `Upgrade missed (${roll.toFixed(1)}% vs ${chance}% win zone). ${inputCar.name} was lost.`;
+        }
+
+        isUpgrading = false;
+        updateUI();
+        updateUpgraderUI();
+      }, 2700);
+    }
+
+    function renderCategoryPills() {
+      const pillsDiv = document.getElementById("categoryPills");
+      pillsDiv.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `pill-btn ${cat === selectedCategory ? "active" : ""}`;
+        btn.innerText = cat;
+        btn.disabled = isSpinning;
+        btn.onclick = () => selectCategory(cat);
+        pillsDiv.appendChild(btn);
+      });
+    }
+
+    function renderCasesGrid() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("casesGrid");
+      grid.innerHTML = "";
+
+      const matching = containers
+        .map((c, idx) => ({ container: c, originalIndex: idx }))
+        .filter(({ container }) => {
+          const matchesCat = selectedCategory === "All" || container.category === selectedCategory;
+          const matchesSearch =
+            !query ||
+            container.name.toLowerCase().includes(query) ||
+            container.cars.some(car => car.name.toLowerCase().includes(query));
+          return matchesCat && matchesSearch;
+        });
+
+      document.getElementById("caseCountLabel").innerText =
+        `${matching.length} ${matching.length === 1 ? "container" : "containers"}`;
+
+      matching.forEach(({ container, originalIndex }) => {
+        const card = document.createElement("div");
+        card.className = "case-card";
+        card.onclick = () => openContainerView(originalIndex);
+
+        const artHtml = container.img
+          ? `<img class="case-art" src="${container.img}" alt="${container.name}" onerror="this.outerHTML='<div class=\\'case-fallback-box\\'>CRATE</div>'">`
+          : `<div class="case-fallback-box">CRATE</div>`;
+
+        card.innerHTML = `
+          <div class="price-badge">$${container.price.toFixed(2)}</div>
+          ${artHtml}
+          <div class="case-title">${container.name}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderOpenedCaseView() {
+      const currentContainer = containers[selectedContainerIndex];
+
+      document.getElementById("casesBrowser").classList.toggle("active", !isCaseOpened);
+      document.getElementById("openedCaseView").classList.toggle("active", isCaseOpened);
+
+      if (!isCaseOpened) return;
+
+      document.getElementById("breadcrumbCaseName").innerText = currentContainer.name;
+      document.getElementById("heroCaseTitle").innerText = currentContainer.name;
+      document.getElementById("heroCasePrice").innerText = `$${currentContainer.price.toFixed(2)}`;
+      document.getElementById("heroCaseCount").innerText =
+        `${currentContainer.cars.length} ${currentContainer.cars.length === 1 ? "car" : "cars"}`;
+      document.getElementById("heroCaseCategory").innerText = currentContainer.category;
+      document.getElementById("backToCasesBtn").disabled = isSpinning;
+
+      const artWrap = document.getElementById("heroCaseArtWrap");
+      artWrap.innerHTML = currentContainer.img
+        ? `<img class="case-hero-img" src="${currentContainer.img}" alt="${currentContainer.name}" onerror="this.outerHTML='<div class=\\'case-fallback-box\\'>CRATE</div>'">`
+        : `<div class="case-fallback-box">CRATE</div>`;
+
+      const spinBtn = document.getElementById("spinBtn");
+      spinBtn.innerText = `OPEN CONTAINER ($${currentContainer.price})`;
+      spinBtn.disabled = isSpinning || money < currentContainer.price;
+
+      document.getElementById("contentsTitle").innerText =
+        `What You Can Get — ${currentContainer.name}`;
+      const contentsGrid = document.getElementById("contentsGrid");
+      contentsGrid.innerHTML = "";
+      currentContainer.cars.forEach(car => {
+        const pill = document.createElement("div");
+        pill.className = `pool-card rarity-${car.rarity}`;
+        pill.innerHTML = `
+          <img src="${car.img}" alt="${car.name}" onerror="this.style.display='none'">
+          <strong>${car.name}</strong>
+          <small>${car.rarity} · Base $${car.value}</small>
+        `;
+        contentsGrid.appendChild(pill);
+      });
+    }
+
+    function renderInventory() {
+      const garageValue = garage.reduce((sum, car) => sum + car.finalValue, 0);
+      const netProfit = (totalSold + garageValue) - totalSpent;
+
+      document.getElementById("statItems").innerText = garage.length;
+      document.getElementById("statSpent").innerText = `$${totalSpent.toLocaleString()}`;
+      document.getElementById("statValue").innerText = `$${garageValue.toLocaleString()}`;
+
+      const profitEl = document.getElementById("statProfit");
+      const formattedProfit = netProfit < 0
+        ? `-$${Math.abs(netProfit).toLocaleString()}`
+        : `+$${netProfit.toLocaleString()}`;
+      profitEl.innerText = netProfit === 0 ? "$0" : formattedProfit;
+      profitEl.className = `summary-val ${netProfit > 0 ? "profit-pos" : netProfit < 0 ? "profit-neg" : ""}`;
+
+      const query = document.getElementById("invSearchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("invSortSelect").value;
+
+      const entries = garage
+        .map((car, originalIndex) => ({ car, originalIndex }))
+        .filter(({ car }) => {
+          const matchesRarity = selectedRarityFilter === "All" || car.rarity === selectedRarityFilter;
+          const matchesText =
+            !query ||
+            car.name.toLowerCase().includes(query) ||
+            car.wearName.toLowerCase().includes(query) ||
+            car.rarity.toLowerCase().includes(query);
+          return matchesRarity && matchesText;
+        });
+
+      if (sortBy === "newest") {
+        entries.reverse();
+      } else if (sortBy === "valueDesc") {
+        entries.sort((a, b) => b.car.finalValue - a.car.finalValue);
+      } else if (sortBy === "valueAsc") {
+        entries.sort((a, b) => a.car.finalValue - b.car.finalValue);
+      } else if (sortBy === "floatAsc") {
+        entries.sort((a, b) => a.car.float - b.car.float);
+      }
+
+      const grid = document.getElementById("inventoryGrid");
+      grid.innerHTML = "";
+
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">No cars match this view yet.</div>`;
+        return;
+      }
+
+      entries.forEach(({ car, originalIndex }) => {
+        const card = document.createElement("div");
+        card.className = `inv-card rarity-${car.rarity}`;
+        card.innerHTML = `
+          <div class="inv-price-pill">$${car.finalValue.toLocaleString()}</div>
+          <img class="inv-img" src="${car.img}" alt="${car.name}" onerror="this.style.display='none'">
+          <div class="inv-meta">${car.rarity} · ${car.wearName}</div>
+          <div class="inv-name">${car.name}</div>
+          <div class="inv-float">Float: ${car.float.toFixed(4)}</div>
+          <button class="inv-sell-btn" onclick="sellCar(${originalIndex})">Sell $${car.finalValue.toLocaleString()}</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateUI() {
+      document.getElementById("money").innerText = money.toLocaleString();
+      document.getElementById("invBadge").innerText = garage.length;
+
+      document.getElementById("tabContainers").disabled = isSpinning || isUpgrading;
+      document.getElementById("tabInventory").disabled = isSpinning || isUpgrading;
+      document.getElementById("tabUpgrader").disabled = isSpinning || isUpgrading;
+
+      renderCategoryPills();
+      renderCasesGrid();
+      renderOpenedCaseView();
+
+      if (activePage === "inventory") {
+        renderInventory();
+      } else if (activePage === "upgrader") {
+        updateUpgraderUI();
+      }
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
