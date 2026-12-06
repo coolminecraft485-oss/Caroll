@@ -26,6 +26,34 @@
       gap: 12px;
     }
 
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-trigger-btn {
+      background: rgba(6, 12, 40, 0.72);
+      color: #9bb0e8;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .admin-trigger-btn:hover {
+      border-color: #facc15;
+      color: #ffffff;
+    }
+
+    .admin-trigger-btn.unlocked {
+      border-color: #4ade80;
+      color: #4ade80;
+    }
+
     .brand {
       font-size: 22px;
       font-weight: 800;
@@ -523,7 +551,39 @@
       color: #b7c8f8;
     }
 
-    /* Inventory Summary Strip */
+    /* Inventory Header & Summary Strip */
+    .inv-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .save-status-tag {
+      font-size: 12px;
+      color: #9bb0e8;
+    }
+
+    .reset-progress-btn {
+      background: rgba(127, 29, 29, 0.72);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .reset-progress-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #f87171;
+    }
+
     .summary-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -834,6 +894,48 @@
       justify-content: space-between;
     }
 
+    /* Quick Preset Buttons (2x, 4x, 8x, 55%, 75%) */
+    .upg-presets-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .upg-preset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .upg-preset-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #facc15;
+      color: #ffffff;
+    }
+
+    .upg-preset-btn.chance-55 {
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #fde047;
+    }
+
+    .upg-preset-btn.chance-75 {
+      border-color: rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+    }
+
+    .upg-preset-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     /* Center Circular Dial */
     .upg-dial-wrap {
       position: relative;
@@ -1008,13 +1110,204 @@
       padding: 24px 12px;
       font-size: 13px;
     }
+
+    /* ==================== ADMIN MODAL ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 24, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #13256e 0%, #0a1442 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .admin-modal h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .admin-modal p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #b7c8f8;
+    }
+
+    .admin-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .admin-field {
+      margin-bottom: 14px;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #dce6ff;
+      margin-bottom: 6px;
+    }
+
+    .admin-input, .admin-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 14, 44, 0.85);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .admin-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn {
+      background: #eab308;
+      color: #111827;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-btn:hover {
+      background: #facc15;
+    }
+
+    .admin-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .admin-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .admin-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      min-height: 16px;
+    }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    <div class="brand">CAROLL CONTAINERS</div>
+    <div class="top-left-group">
+      <button id="adminOpenBtn" class="admin-trigger-btn" onclick="openAdminModal()" title="Admin Panel">
+        ⚙ Admin
+      </button>
+      <div class="brand">CAROLL CONTAINERS</div>
+    </div>
     <div class="stats">Cash: $<span id="money">500</span></div>
+  </div>
+
+  <!-- Admin Password & Control Modal -->
+  <div id="adminModalBackdrop" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="admin-modal">
+      <button class="admin-close-btn" onclick="closeAdminModal()">×</button>
+
+      <!-- Step 1: Password Gate -->
+      <div id="adminLoginSection">
+        <h3>Admin Access</h3>
+        <p>Enter the admin password to unlock developer controls.</p>
+        <div class="admin-field">
+          <label for="adminPassInput">Password</label>
+          <input
+            type="password"
+            id="adminPassInput"
+            class="admin-input"
+            placeholder="Enter password..."
+            onkeydown="if (event.key === 'Enter') verifyAdminPassword();"
+          >
+        </div>
+        <button class="admin-btn" onclick="verifyAdminPassword()">Unlock Panel</button>
+        <div id="adminLoginMsg" class="admin-msg" style="color: #f87171;"></div>
+      </div>
+
+      <!-- Step 2: Unlocked Admin Tools -->
+      <div id="adminControlsSection" style="display: none;">
+        <h3>Admin Panel</h3>
+        <p>Spawn custom cars into your garage or add balance.</p>
+
+        <div class="admin-field">
+          <label>Add Cash</label>
+          <div class="admin-row" style="margin-bottom: 8px;">
+            <button class="admin-btn secondary" onclick="adminAddCash(500)">+$500</button>
+            <button class="admin-btn secondary" onclick="adminAddCash(5000)">+$5,000</button>
+            <button class="admin-btn secondary" onclick="adminAddCash(50000)">+$50,000</button>
+          </div>
+          <div class="admin-row">
+            <input type="number" id="adminCustomCash" class="admin-input" placeholder="Custom amount..." style="flex: 1;">
+            <button class="admin-btn" onclick="adminAddCustomCash()">Add</button>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.14); margin: 16px 0;">
+
+        <div class="admin-field">
+          <label for="adminCarSelect">Select Car to Spawn</label>
+          <select id="adminCarSelect" class="admin-select" onchange="updateAdminFloatPreview()"></select>
+        </div>
+
+        <div class="admin-field">
+          <label for="adminFloatInput">
+            Chosen Float (0.0000 – 1.0000): <span id="adminFloatPreview" style="color: #facc15;">0.0500 · Dealership New</span>
+          </label>
+          <input
+            type="number"
+            id="adminFloatInput"
+            class="admin-input"
+            min="0"
+            max="1"
+            step="0.0001"
+            value="0.0500"
+            oninput="updateAdminFloatPreview()"
+          >
+        </div>
+
+        <button class="admin-btn" style="width: 100%;" onclick="adminSpawnCar()">Add Car to Garage</button>
+        <div id="adminActionMsg" class="admin-msg" style="color: #4ade80;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- Main Navigation Tabs -->
@@ -1049,7 +1342,7 @@
       <div class="cases-section">
         <div class="cases-header">
           <span>Click a container to view drops & open</span>
-          <span id="caseCountLabel">4 containers</span>
+          <span id="caseCountLabel">8 containers</span>
         </div>
         <div class="cases-grid" id="casesGrid"></div>
       </div>
@@ -1094,6 +1387,11 @@
 
   <!-- ==================== 2. INVENTORY PAGE ==================== -->
   <div id="pageInventory" class="page-panel">
+    <div class="inv-top-row">
+      <span id="saveStatusLabel" class="save-status-tag">Progress auto-saved to browser</span>
+      <button class="reset-progress-btn" onclick="resetProgress()">Reset Progress</button>
+    </div>
+
     <div class="summary-bar">
       <div class="summary-cell">
         <div class="summary-label">ITEMS</div>
@@ -1214,7 +1512,7 @@
           </div>
         </div>
 
-        <!-- Right Column: Target Car + Target Float Slider -->
+        <!-- Right Column: Target Car + Target Float Slider + 2x/4x/8x/55%/75% Presets -->
         <div class="upg-col-stack">
           <div class="upg-slot-box" id="upgTargetSlot"></div>
 
@@ -1239,6 +1537,14 @@
               <span>1.00 (Junk)</span>
             </div>
           </div>
+
+          <div class="upg-presets-row">
+            <button class="upg-preset-btn" id="preset2xBtn" onclick="applyMultiplierPreset(2)">2x</button>
+            <button class="upg-preset-btn" id="preset4xBtn" onclick="applyMultiplierPreset(4)">4x</button>
+            <button class="upg-preset-btn" id="preset8xBtn" onclick="applyMultiplierPreset(8)">8x</button>
+            <button class="upg-preset-btn chance-55" id="preset55Btn" onclick="applyChancePreset(55)">55%</button>
+            <button class="upg-preset-btn chance-75" id="preset75Btn" onclick="applyChancePreset(75)">75%</button>
+          </div>
         </div>
       </div>
 
@@ -1262,6 +1568,7 @@
   </div>
 
   <script>
+    const SAVE_KEY = "caroll_containers_save_v1";
     const categories = ["All", "Europe", "Exotic & Hyper", "Japan", "USA"];
 
     const containers = [
@@ -1274,17 +1581,17 @@
           { name: "1999 Renault Twingo", rarity: "Common", weight: 48, value: 60, img: "images/cars/1999 Renault Twingo.png" },
           { name: "1996 Audi A3", rarity: "Common", weight: 49, value: 50, img: "images/cars/1996 Audi A3.png" },
           { name: "2005 Volkswagen Passat", rarity: "Common", weight: 50, value: 50, img: "images/cars/2005 Volkswagen Passat.png" },
-          { name: "2003 BMW E60 Sedan", rarity: "Common", weight: 45, value: 75, img: "images/cars/2003 BMW E60 Sedan.png" },
+          { name: "2003 BMW 5 Series", rarity: "Common", weight: 45, value: 75, img: "images/cars/2003 BMW E60 Sedan.png" },
           { name: "1999 Opel Zafira", rarity: "Common", weight: 50, value: 50, img: "images/cars/1999 Opel Zafira.png" },
           { name: "2000 Volvo S60", rarity: "Common", weight: 49, value: 65, img: "images/cars/2000 Volvo S60.png" },
           { name: "1996 Škoda Octavia", rarity: "Common", weight: 48, value: 60, img: "images/cars/1996 Škoda Octavia.png" },
           { name: "2006 Ford Galaxy", rarity: "Common", weight: 46, value: 57, img: "images/cars/2006 Ford Galaxy.png" },
           { name: "1974 Volkswagen Golf", rarity: "Uncommon", weight: 38, value: 95, img: "images/cars/1974 Volkswagen Golf.png" },
-          { name: "1998 BMW E46 Sedan", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "1998 BMW 3 Series", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
           { name: "2012 Fiat Panda", rarity: "Uncommon", weight: 37, value: 104, img: "images/cars/2012 Fiat Panda.png" },
           { name: "2008 Peugeot 3008", rarity: "Uncommon", weight: 40, value: 100, img: "images/cars/2008 Peugeot 3008.png" },
           { name: "2001 Mini Cooper", rarity: "Uncommon", weight: 37, value: 101, img: "images/cars/2001 Mini Cooper.png" },
-          { name: "2004 BMW 1 Series Coupe", rarity: "Uncommon", weight: 36, value: 108, img: "images/cars/2004 BMW 1 Series Coupe.png" },
+          { name: "2004 BMW 1 Series", rarity: "Uncommon", weight: 37, value: 123, img: "images/cars/2004 BMW 1 Series Coupe.png" },
           { name: "2015 Volkswagen Passat", rarity: "Uncommon", weight: 34, value: 125, img: "images/cars/2015 Volkswagen Passat.png" },
           { name: "2013 Mercedes-Benz E250", rarity: "Rare", weight: 19, value: 185, img: "images/cars/2013 Mercedes-Benz E250.png" },
           { name: "2020 Škoda Octavia", rarity: "Rare", weight: 21, value: 178, img: "images/cars/2020 Škoda Octavia.png" }
@@ -1293,44 +1600,94 @@
       {
         name: "EU Container Port #2",
         category: "Europe",
-        price: 145,
+        price: 85,
         img: "images/crates/container.png",
         cars: [
-          { name: "1998 Honda Civic DX", rarity: "Common", weight: 50, value: 60, img: "images/cars/1993 Honda Civic DX.png" },
+          { name: "1999 Renault Twingo", rarity: "Common", weight: 48, value: 60, img: "images/cars/1999 Renault Twingo.png" },
+          { name: "1996 Audi A3", rarity: "Common", weight: 49, value: 50, img: "images/cars/1996 Audi A3.png" },
+          { name: "2005 Volkswagen Passat", rarity: "Common", weight: 50, value: 50, img: "images/cars/2005 Volkswagen Passat.png" },
+          { name: "2003 BMW 5 Series", rarity: "Common", weight: 45, value: 75, img: "images/cars/2003 BMW E60 Sedan.png" },
+          { name: "1999 Opel Zafira", rarity: "Common", weight: 50, value: 50, img: "images/cars/1999 Opel Zafira.png" },
+          { name: "2000 Volvo S60", rarity: "Common", weight: 49, value: 65, img: "images/cars/2000 Volvo S60.png" },
+          { name: "1996 Škoda Octavia", rarity: "Common", weight: 48, value: 60, img: "images/cars/1996 Škoda Octavia.png" },
+          { name: "2006 Ford Galaxy", rarity: "Common", weight: 46, value: 57, img: "images/cars/2006 Ford Galaxy.png" },
+          { name: "1974 Volkswagen Golf", rarity: "Uncommon", weight: 38, value: 95, img: "images/cars/1974 Volkswagen Golf.png" },
+          { name: "1998 BMW 3 Series", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "2012 Fiat Panda", rarity: "Uncommon", weight: 37, value: 104, img: "images/cars/2012 Fiat Panda.png" },
+          { name: "2008 Peugeot 3008", rarity: "Uncommon", weight: 40, value: 100, img: "images/cars/2008 Peugeot 3008.png" },
+          { name: "2001 Mini Cooper", rarity: "Uncommon", weight: 37, value: 101, img: "images/cars/2001 Mini Cooper.png" },
+          { name: "2004 BMW 1 Series", rarity: "Uncommon", weight: 37, value: 123, img: "images/cars/2004 BMW 1 Series Coupe.png" },
+          { name: "2015 Volkswagen Passat", rarity: "Uncommon", weight: 34, value: 125, img: "images/cars/2015 Volkswagen Passat.png" },
+          { name: "1995 Volkswagen Sharan", rarity: "Common", weight: 48, value: 68, img: "images/cars/1995 Volkswagen Sharan.png" },
           { name: "1996 Audi A3", rarity: "Common", weight: 50, value: 50, img: "images/cars/1996 Audi A3.png" },
           { name: "2003 BMW E60 Sedan", rarity: "Common", weight: 45, value: 55, img: "images/cars/2003 BMW E60 Sedan.png" },
           { name: "1999 Opel Zafira", rarity: "Common", weight: 50, value: 49, img: "images/cars/1999 Opel Zafira.png" },
           { name: "1974 Volkswagen Golf", rarity: "Uncommon", weight: 40, value: 95, img: "images/cars/1974 Volkswagen Golf.png" },
           { name: "1998 BMW E46 Sedan", rarity: "Uncommon", weight: 35, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
-          { name: "2004 Golf GTI", rarity: "Rare", weight: 15, value: 180, img: "images/cars/golf.jpg" },
-          { name: "2015 WRX STI", rarity: "Epic", weight: 6, value: 420, img: "images/cars/wrx.jpg" },
-          { name: "2002 Skyline GT-R", rarity: "Legendary", weight: 1, value: 1100, img: "images/cars/gtr.jpg" }
+          { name: "2005 BMW M5", rarity: "Epic", weight: 3.5, value: 680, img: "images/cars/2005 BMW M5.png" }
+
         ]
       },
       {
-        name: "Import Container",
-        category: "Japan",
-        price: 350,
-        img: "images/crates/import-container.png",
+        name: "BMW Container",
+        category: "Europe",
+        price: 500,
+        img: "images/crates/BMW container.png",
         cars: [
-          { name: "2004 Golf GTI", rarity: "Common", weight: 45, value: 190, img: "images/cars/golf.jpg" },
-          { name: "2015 WRX STI", rarity: "Uncommon", weight: 30, value: 320, img: "images/cars/wrx.jpg" },
-          { name: "2002 Skyline GT-R", rarity: "Rare", weight: 16, value: 650, img: "images/cars/gtr.jpg" },
-          { name: "BMW M5 E60", rarity: "Epic", weight: 7, value: 1400, img: "images/cars/m5e60.jpg" },
-          { name: "Porsche 911 GT2 RS", rarity: "Legendary", weight: 2, value: 3500, img: "images/cars/gt2rs.jpg" }
+          { name: "1999 BMW X5", rarity: "Common", weight: 42 , value: 88, img: "images/cars/1999 BMW X5.png" },
+          { name: "2014 BMW 2 Series", rarity: "Common", weight: 40, value: 92, img: "images/cars/2014 BMW 2 Series.png" },
+          { name: "2003 BMW 5 Series", rarity: "Common", weight: 45, value: 75, img: "images/cars/2003 BMW E60 Sedan.png" },
+          { name: "1998 BMW 3 Series", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "2004 BMW 1 Series", rarity: "Uncommon", weight: 37, value: 123, img: "images/cars/2004 BMW 1 Series Coupe.png" },
+          { name: "1994 BMW 7 Series", rarity: "Uncommon", weight: 35, value: 145, img: "images/cars/1994 BMW 7 Series.png" },
+          { name: "2003 BMW X3", rarity: "Uncommon", weight: 40, value: 135, img: "images/cars/2003 BMW X3.png" },
+          { name: "2004 BMW Z4", rarity: "Rare", weight: 28, value: 210, img: "images/cars/2004 BMW Z4.png" },
+          { name: "1992 BMW M3", rarity: "Rare", weight: 20, value: 420, img: "images/cars/1992 BMW M3.png" },
+          { name: "2016 BMW 3 Series", rarity: "Rare", weight: 22, value: 200, img: "images/cars/2016 BMW 3 Series.png" },
+          { name: "2011 BMW M5", rarity: "Epic", weight: 5.5, value: 590, img: "images/cars/2011 BMW M5.png" },
+          { name: "2005 BMW M5", rarity: "Epic", weight: 3.5, value: 680, img: "images/cars/2005 BMW M5.png" },
+          { name: "2019 BMW M5", rarity: "Epic", weight: 2.2, value: 780, img: "images/cars/2019 BMW M5.png" },
+          { name: "2022 BMW M5 CS", rarity: "Legendary", weight: 0.95, value: 1350, img: "images/cars/2022 BMW M5 CS.png" },
+          { name: "1978 BMW M1", rarity: "Legendary", weight: 0.8, value: 5800, img: "images/cars/1978 BMW M1.png" },
+          { name: "1991 BMW Nazca C2", rarity: "Mythical", weight: 0.25, value: 13500, img: "images/cars/1991 BMw Nazca C2.png" }
         ]
       },
       {
-        name: "Hypercar Vault",
-        category: "Exotic & Hyper",
-        price: 1000,
-        img: "images/crates/hypercar-vault.png",
+        name: "Monaco Port",
+        category: "Europe",
+        price: 1250,
+        img: "images/crates/Limited Container.png",
+        cars: [
+          { name: "1998 BMW 3 Series", rarity: "Uncommon", weight: 39, value: 103, img: "images/cars/1998 BMW E46 Sedan.png" },
+          { name: "2012 Fiat Panda", rarity: "Uncommon", weight: 37, value: 104, img: "images/cars/2012 Fiat Panda.png" },
+          { name: "2008 Peugeot 3008", rarity: "Uncommon", weight: 40, value: 100, img: "images/cars/2008 Peugeot 3008.png" },
+          { name: "2001 Mini Cooper", rarity: "Uncommon", weight: 37, value: 101, img: "images/cars/2001 Mini Cooper.png" },
+          { name: "2004 BMW 1 Series", rarity: "Uncommon", weight: 37, value: 123, img: "images/cars/2004 BMW 1 Series Coupe.png" },
+          { name: "2004 Volkswagen Passat", rarity: "Uncommon", weight: 28, value: 98, img: "images/cars/2004 Volkswagen Passat.png" },
+          { name: "2007 Range Rover Sport", rarity: "Uncommon", weight: 14, value: 148, img: "images/cars/2007 Range Rover Sport.png" },
+          { name: "2012 Volkswagen Tiguan", rarity: "Uncommon", weight: 20, value: 126, img: "images/cars/2012 Volkswagen Tiguan.png" },
+          { name: "2013 Mercedes-Benz E250", rarity: "Rare", weight: 19, value: 185, img: "images/cars/2013 Mercedes-Benz E250.png" },
+          { name: "2020 Škoda Octavia", rarity: "Rare", weight: 21, value: 178, img: "images/cars/2020 Škoda Octavia.png" },
+          { name: "2021 BMW M3", rarity: "Epic", weight: 4.2, value: 640, img: "images/cars/2021 BMW M3.png" },
+          { name: "2018 Mercedes-Benz G63", rarity: "Epic", weight: 2.6, value: 740, img: "images/cars/2018 Mercedes-Benz G63.png" },
+          { name: "2014 Lamborghini Huracan", rarity: "Legendary", weight: 0.88, value: 2400, img: "images/cars/2014 Lamborghini Huracan.png" },
+          { name: "2001 Lamborghini Murcielago", rarity: "Legendary", weight: 0.75, value: 4400, img: "images/cars/2001 Lamborghini Murcielago.png" },
+          { name: "1999 Pagani Zonda", rarity: "Legendary", weight: 0.55, value: 8200, img: "images/cars/1999 Pagani Zonda.png" },
+          { name: "2005 Bugatti Veyron", rarity: "Mythical", weight: 0.4, value: 11500, img: "images/cars/2005 Bugatti Veyron.png" },
+          { name: "2024 Koenigsegg CC850", rarity: "Mythical", weight: 0.24, value: 14800, img: "images/cars/2024 Koenigsegg Cc850.png" }
+        ]
+      },
+      {
+        name: "San Marino Port",
+        category: "Europe",
+        price: 1500,
+        img: "images/crates/Limited San Marino.png",
         cars: [
           { name: "BMW M5 E60", rarity: "Uncommon", weight: 45, value: 700, img: "images/cars/m5e60.jpg" },
           { name: "Nissan GT-R R35", rarity: "Rare", weight: 30, value: 1200, img: "images/cars/r35.jpg" },
           { name: "Porsche 911 GT2 RS", rarity: "Epic", weight: 18, value: 2500, img: "images/cars/gt2rs.jpg" },
           { name: "Corvette ZR1X", rarity: "Legendary", weight: 6, value: 5500, img: "images/cars/zr1x.jpg" },
-          { name: "Koenigsegg CC850", rarity: "Mythical", weight: 1, value: 15000, img: "images/cars/cc850.jpg" }
+          { name: "2019 Bugatti La Voiture Noire", rarity: "Mythical", weight: 0.10, value: 22000, img: "images/cars/2019 Bugatti La Voiture Noire.png" }
         ]
       }
     ];
@@ -1344,6 +1701,15 @@
       { name: "Dealership New", weight: 5, mult: 1.0, minFloat: 0.00, maxFloat: 0.07 }
     ];
 
+    const rarityRank = {
+      Common: 1,
+      Uncommon: 2,
+      Rare: 3,
+      Epic: 4,
+      Legendary: 5,
+      Mythical: 6
+    };
+
     let activePage = "containers";
     let isCaseOpened = false;
     let selectedCategory = "All";
@@ -1356,12 +1722,119 @@
     let garage = [];
     let isSpinning = false;
     let isUpgrading = false;
+    let isAdminUnlocked = false;
 
     let selectedInputGarageIndex = null;
     let selectedTargetCar = null;
     let boostAmount = 0;
     let desiredFloat = 0.15;
     let pointerAngle = 0;
+
+    /* ==================== SAVE & RESET SYSTEM ==================== */
+    function saveProgress() {
+      try {
+        const payload = {
+          money,
+          totalSpent,
+          totalSold,
+          garage,
+          selectedCategory,
+          selectedContainerIndex: Math.min(selectedContainerIndex, containers.length - 1),
+          desiredFloat,
+          isAdminUnlocked
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+        const statusEl = document.getElementById("saveStatusLabel");
+        if (statusEl) {
+          statusEl.innerText = "Progress auto-saved to browser";
+        }
+      } catch (err) {
+        const statusEl = document.getElementById("saveStatusLabel");
+        if (statusEl) {
+          statusEl.innerText = "Save unavailable in this browser mode";
+        }
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== "object") return;
+
+        if (typeof data.money === "number" && !isNaN(data.money)) {
+          money = Math.max(0, data.money);
+        }
+        if (typeof data.totalSpent === "number" && !isNaN(data.totalSpent)) {
+          totalSpent = Math.max(0, data.totalSpent);
+        }
+        if (typeof data.totalSold === "number" && !isNaN(data.totalSold)) {
+          totalSold = Math.max(0, data.totalSold);
+        }
+        if (Array.isArray(data.garage)) {
+          garage = data.garage.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            typeof item.rarity === "string" &&
+            typeof item.finalValue === "number" &&
+            typeof item.float === "number"
+          );
+        }
+        if (typeof data.selectedCategory === "string" && categories.includes(data.selectedCategory)) {
+          selectedCategory = data.selectedCategory;
+        }
+        if (typeof data.selectedContainerIndex === "number" && !isNaN(data.selectedContainerIndex)) {
+          selectedContainerIndex = Math.max(0, Math.min(containers.length - 1, data.selectedContainerIndex));
+        }
+        if (typeof data.desiredFloat === "number" && !isNaN(data.desiredFloat)) {
+          desiredFloat = Math.max(0, Math.min(1, Number(data.desiredFloat.toFixed(4))));
+        }
+        if (data.isAdminUnlocked === true) {
+          isAdminUnlocked = true;
+          const btn = document.getElementById("adminOpenBtn");
+          if (btn) {
+            btn.classList.add("unlocked");
+            btn.innerText = "⚙ Admin ✓";
+          }
+        }
+      } catch (err) {
+        // Ignore corrupted or blocked storage
+      }
+    }
+
+    function resetProgress() {
+      if (isSpinning || isUpgrading) return;
+      const confirmed = confirm("Reset all cash, stats, and cars in your garage back to starting progress?");
+      if (!confirmed) return;
+
+      money = 200;
+      totalSpent = 0;
+      totalSold = 0;
+      garage = [];
+      selectedInputGarageIndex = null;
+      selectedTargetCar = null;
+      boostAmount = 0;
+      desiredFloat = 0.15;
+      selectedRarityFilter = "All";
+
+      document.querySelectorAll("#pageInventory .pill-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === 0);
+      });
+
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+
+      saveProgress();
+      updateUI();
+      const statusEl = document.getElementById("saveStatusLabel");
+      if (statusEl) {
+        statusEl.innerText = "Progress reset to default ($500)";
+      }
+    }
 
     function getWearFromFloat(floatVal) {
       if (floatVal < 0.07) return wearConditions[5];
@@ -1374,7 +1847,6 @@
 
     function getTargetEffectiveValue(baseCar, targetFloat) {
       const wearTier = getWearFromFloat(targetFloat);
-      // Smoothly scales inside the wear tier as well so every 0.01 float movement shifts value & odds
       const floatCurveMult = wearTier.mult * (1.06 - targetFloat * 0.12);
       return Math.max(1, Math.round(baseCar.value * floatCurveMult));
     }
@@ -1393,6 +1865,108 @@
 
     const allTargetCars = getAllUniqueCars();
 
+    /* ==================== ADMIN PANEL LOGIC ==================== */
+    function openAdminModal() {
+      document.getElementById("adminModalBackdrop").classList.add("open");
+      if (!isAdminUnlocked) {
+        document.getElementById("adminLoginSection").style.display = "block";
+        document.getElementById("adminControlsSection").style.display = "none";
+        document.getElementById("adminLoginMsg").innerText = "";
+        const passInput = document.getElementById("adminPassInput");
+        passInput.value = "";
+        setTimeout(() => passInput.focus(), 50);
+      } else {
+        document.getElementById("adminLoginSection").style.display = "none";
+        document.getElementById("adminControlsSection").style.display = "block";
+        document.getElementById("adminActionMsg").innerText = "";
+        populateAdminCarSelect();
+        updateAdminFloatPreview();
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModalBackdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === document.getElementById("adminModalBackdrop")) {
+        closeAdminModal();
+      }
+    }
+
+    function verifyAdminPassword() {
+      const val = document.getElementById("adminPassInput").value;
+      if (val === "C4ROLLOWNERDEIVIDAS") {
+        isAdminUnlocked = true;
+        const btn = document.getElementById("adminOpenBtn");
+        btn.classList.add("unlocked");
+        btn.innerText = "⚙ Admin ✓";
+        saveProgress();
+        openAdminModal();
+      } else {
+        document.getElementById("adminLoginMsg").innerText = "Incorrect password.";
+      }
+    }
+
+    function populateAdminCarSelect() {
+      const sel = document.getElementById("adminCarSelect");
+      if (sel.options.length > 0) return;
+      allTargetCars.forEach((car, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.innerText = `${car.name} (${car.rarity} · Base $${car.value})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function updateAdminFloatPreview() {
+      const raw = parseFloat(document.getElementById("adminFloatInput").value);
+      const clamped = isNaN(raw) ? 0.15 : Math.max(0, Math.min(1, raw));
+      const wear = getWearFromFloat(clamped);
+      const selIdx = Number(document.getElementById("adminCarSelect").value || 0);
+      const baseCar = allTargetCars[selIdx];
+      const estVal = baseCar ? getTargetEffectiveValue(baseCar, clamped) : 0;
+      document.getElementById("adminFloatPreview").innerText =
+        `${clamped.toFixed(4)} · ${wear.name} ($${estVal.toLocaleString()})`;
+    }
+
+    function adminAddCash(amount) {
+      if (!isAdminUnlocked) return;
+      money += amount;
+      document.getElementById("adminActionMsg").innerText = `Added +$${amount.toLocaleString()} to balance.`;
+      saveProgress();
+      updateUI();
+    }
+
+    function adminAddCustomCash() {
+      if (!isAdminUnlocked) return;
+      const amt = Math.round(Number(document.getElementById("adminCustomCash").value));
+      if (!amt || amt <= 0) return;
+      money += amt;
+      document.getElementById("adminCustomCash").value = "";
+      document.getElementById("adminActionMsg").innerText = `Added +$${amt.toLocaleString()} to balance.`;
+      saveProgress();
+      updateUI();
+    }
+
+    function adminSpawnCar() {
+      if (!isAdminUnlocked) return;
+      const selIdx = Number(document.getElementById("adminCarSelect").value || 0);
+      const baseCar = allTargetCars[selIdx];
+      if (!baseCar) return;
+
+      const rawFloat = parseFloat(document.getElementById("adminFloatInput").value);
+      const clampedFloat = isNaN(rawFloat) ? 0.05 : Math.max(0, Math.min(1, rawFloat));
+
+      const spawned = rollSpecificCarWithWear(baseCar, clampedFloat);
+      garage.push(spawned);
+      document.getElementById("adminActionMsg").innerText =
+        `Spawned ${spawned.name} (${spawned.wearName}, ${spawned.float.toFixed(4)}) into garage!`;
+      saveProgress();
+      updateUI();
+    }
+
+    /* ==================== NAVIGATION & FILTERS ==================== */
     function switchPage(pageName) {
       if (isSpinning || isUpgrading) return;
       activePage = pageName;
@@ -1415,6 +1989,7 @@
     function selectCategory(cat) {
       if (isSpinning) return;
       selectedCategory = cat;
+      saveProgress();
       renderCategoryPills();
       renderCasesGrid();
     }
@@ -1431,6 +2006,7 @@
       if (isSpinning) return;
       selectedContainerIndex = index;
       isCaseOpened = true;
+      saveProgress();
 
       const strip = document.getElementById("strip");
       strip.style.transition = "none";
@@ -1493,6 +2069,7 @@
       isSpinning = true;
       money -= currentContainer.price;
       totalSpent += currentContainer.price;
+      saveProgress();
       document.getElementById("pullBanner").innerText = "Rolling container...";
       updateUI();
 
@@ -1525,6 +2102,7 @@
       setTimeout(() => {
         garage.push(winningDrop);
         isSpinning = false;
+        saveProgress();
         document.getElementById("pullBanner").innerText =
           `Pulled ${winningDrop.name} (${winningDrop.rarity}) — open Inventory to inspect wear, float & value.`;
         updateUI();
@@ -1543,15 +2121,90 @@
         selectedInputGarageIndex -= 1;
       }
 
+      saveProgress();
       updateUI();
     }
 
-    function computeUpgradeChance(inputVal, addBoost, targetBaseCar, targetFloat) {
+    /* ==================== UPGRADER & PRESETS ==================== */
+    function computeUpgradeChance(inputVal, addBoost, targetBaseCar, targetFloat, inputRarity = "Common") {
       const effectivePower = inputVal + addBoost;
       const targetEffectiveVal = getTargetEffectiveValue(targetBaseCar, targetFloat);
-      if (targetEffectiveVal <= 0) return 5;
-      const rawPct = (effectivePower / targetEffectiveVal) * 75;
-      return Math.max(5, Math.min(85, Number(rawPct.toFixed(1))));
+      if (targetEffectiveVal <= 0) return 0;
+
+      const ratio = effectivePower / targetEffectiveVal;
+      let chance = ratio * 65;
+
+      const fromRank = rarityRank[inputRarity] ?? 1;
+      const toRank = rarityRank[targetBaseCar.rarity] ?? 1;
+      const tierJump = Math.max(0, toRank - fromRank);
+      if (tierJump >= 2) {
+        chance *= Math.pow(0.65, tierJump - 1);
+      }
+
+      if (targetFloat < 0.15) {
+        chance *= 0.85;
+      }
+
+      let minFloor = 0.2;
+      if (ratio >= 0.5) {
+        minFloor = 5;
+      } else if (ratio >= 0.2) {
+        minFloor = 1.5;
+      }
+
+      const maxCap = 75;
+      return Number(Math.max(minFloor, Math.min(maxCap, chance)).toFixed(1));
+    }
+
+    function applyMultiplierPreset(mult) {
+      if (isUpgrading) return;
+      const inputCar = selectedInputGarageIndex !== null ? garage[selectedInputGarageIndex] : null;
+      const basePower = (inputCar ? inputCar.finalValue : 100) + boostAmount;
+      const desiredTargetVal = basePower * mult;
+
+      let bestCar = allTargetCars[0];
+      let bestDiff = Infinity;
+      allTargetCars.forEach(car => {
+        const eff = getTargetEffectiveValue(car, desiredFloat);
+        const diff = Math.abs(eff - desiredTargetVal);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestCar = car;
+        }
+      });
+
+      selectedTargetCar = bestCar;
+      updateUpgraderUI();
+    }
+
+    function applyChancePreset(desiredChancePct) {
+      if (isUpgrading) return;
+      const inputCar = selectedInputGarageIndex !== null ? garage[selectedInputGarageIndex] : null;
+      if (!inputCar) {
+        document.getElementById("upgradeStatus").innerText = "Pick a garage car first to use chance presets.";
+        return;
+      }
+
+      if (!selectedTargetCar) {
+        applyMultiplierPreset(1.5);
+      }
+
+      const maxBoost = Math.min(money, 2500);
+      let bestBoost = 0;
+      let bestDiff = Infinity;
+
+      for (let b = 0; b <= maxBoost; b++) {
+        const c = computeUpgradeChance(inputCar.finalValue, b, selectedTargetCar, desiredFloat, inputCar.rarity);
+        const diff = Math.abs(c - desiredChancePct);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestBoost = b;
+        }
+        if (c >= desiredChancePct) break;
+      }
+
+      boostAmount = bestBoost;
+      syncUpgraderDialAndSliders();
     }
 
     function handleBoostSliderInput(val) {
@@ -1564,6 +2217,7 @@
     function handleTargetFloatSliderInput(val) {
       if (isUpgrading) return;
       desiredFloat = Math.max(0, Math.min(1, Number(Number(val).toFixed(4))));
+      saveProgress();
       syncUpgraderDialAndSliders();
     }
 
@@ -1589,7 +2243,6 @@
       document.getElementById("targetFloatLabel").innerText = desiredFloat.toFixed(4);
       document.getElementById("targetWearNameLabel").innerText = `${wearTier.name} (${wearTier.mult}x)`;
 
-      // Live-update target card preview values without rebuilding the slider DOM
       if (selectedTargetCar) {
         const previewValEl = document.getElementById("upgTargetEstVal");
         const previewFloatEl = document.getElementById("upgTargetFloatSub");
@@ -1605,7 +2258,7 @@
       const inputCar = selectedInputGarageIndex !== null ? garage[selectedInputGarageIndex] : null;
       const hasReadyPair = Boolean(inputCar && selectedTargetCar);
       const chance = hasReadyPair
-        ? computeUpgradeChance(inputCar.finalValue, boostAmount, selectedTargetCar, desiredFloat)
+        ? computeUpgradeChance(inputCar.finalValue, boostAmount, selectedTargetCar, desiredFloat, inputCar.rarity)
         : 0;
 
       const circumference = 2 * Math.PI * 88;
@@ -1613,6 +2266,10 @@
       document.getElementById("upgWinArc").setAttribute("stroke-dasharray", `${arcLen} ${circumference}`);
       document.getElementById("upgDialPct").innerText = hasReadyPair ? `${chance}%` : "0%";
       document.getElementById("upgDialSub").innerText = hasReadyPair ? "Win Zone" : "Pick Cars";
+
+      ["preset2xBtn", "preset4xBtn", "preset8xBtn", "preset55Btn", "preset75Btn"].forEach(id => {
+        document.getElementById(id).disabled = isUpgrading;
+      });
 
       document.getElementById("upgradeBtn").disabled =
         isUpgrading || !hasReadyPair || money < boostAmount;
@@ -1668,7 +2325,7 @@
         rightSlot.innerHTML = `
           <div>
             <div class="upg-slot-title">Target Item</div>
-            <div class="upg-slot-sub">Choose a car on the right list</div>
+            <div class="upg-slot-sub">Choose a car below or tap 2x / 4x / 8x</div>
           </div>
           <div class="upg-placeholder-chevrons">★<br>CAR</div>
           <div class="upg-slot-sub">Set Target Float below</div>
@@ -1743,7 +2400,7 @@
       const targetCar = selectedTargetCar;
       const usedBoost = boostAmount;
       const rolledFloat = desiredFloat;
-      const chance = computeUpgradeChance(inputCar.finalValue, usedBoost, targetCar, rolledFloat);
+      const chance = computeUpgradeChance(inputCar.finalValue, usedBoost, targetCar, rolledFloat, inputCar.rarity);
 
       isUpgrading = true;
       money -= usedBoost;
@@ -1751,6 +2408,7 @@
       garage.splice(inputIndex, 1);
       selectedInputGarageIndex = null;
       boostAmount = 0;
+      saveProgress();
 
       document.getElementById("money").innerText = money.toLocaleString();
       document.getElementById("invBadge").innerText = garage.length;
@@ -1761,8 +2419,8 @@
       const won = roll < chance;
 
       const targetPct = won
-        ? Math.max(0.5, Math.random() * Math.max(1, chance - 0.5))
-        : Math.min(99, chance + 3 + Math.random() * Math.max(1, 96 - chance));
+        ? Math.max(0.2, Math.random() * Math.max(0.2, chance - 0.1))
+        : Math.min(99.5, chance + 2 + Math.random() * Math.max(1, 97 - chance));
 
       const targetAngleInTurn = (targetPct / 100) * 360;
       const currentMod = ((pointerAngle % 360) + 360) % 360;
@@ -1785,6 +2443,7 @@
         }
 
         isUpgrading = false;
+        saveProgress();
         updateUI();
         updateUpgraderUI();
       }, 2700);
@@ -1963,6 +2622,8 @@
       }
     }
 
+    loadProgress();
+    saveProgress();
     updateUI();
   </script>
 </body>
